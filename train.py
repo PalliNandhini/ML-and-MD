@@ -1,12 +1,12 @@
 #STEP 1:Import libraries
 import pandas as pd
 import joblib
-from sklearn.dataset import load_breast_cancer
+from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split,GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.neighbours import KNeighborsClassifier
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
@@ -78,7 +78,7 @@ param_grids={
   }
 }
 #STEP 6:Run GridSearchCV for every algorithm
-result=[]
+results=[]
 best_models={}
 for model_name,model in models.items():
   print("\n"+"="*60)
@@ -92,10 +92,10 @@ for model_name,model in models.items():
   estimator=pipeline,
   param_grid=param_grids[model_name],
   scoring="f1",
-  cv=5,
-  n_jobs=-1
+     cv=5,
+     n_jobs=-1
   )
-  grid_search.fit(X_train,y_train)
+  grid_search.fit(X_train, y_train)
   best_models[model_name]=grid_search.best_estimator_
   results.append({
   "Model":model_name,
@@ -127,17 +127,17 @@ best_cv_f1 = results_df.iloc[0]["best F1 Score"]
 print("\nBest model based on CV F1-score:")
 print(best_model_name)
 print("\nBest CV F1-score:")
-print(round(best_cv__f1,4))
+print(round(best_cv_f1,4))
 #STEP 9: Evalute on unseen test data
-y_pred = best_model.predict(x_test)
-prinr("\n" + "="*60)
+y_pred = best_model.predict(X_test)
+print("\n" + "="*60)
 print("FINAL MODEL EVALUATION")
 print("=" *60)
 print("Accuracy:", accuracy_score(y_test,y_pred))
 print("F1 Score:", f1_score(y_test, y_pred))
 print("\nClassification Report:")
 print(
-  classfiction_report(
+  classification_report(
     y_test,
     y_pred,
     target_names=data.target_names
