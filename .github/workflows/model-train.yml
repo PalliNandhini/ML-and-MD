@@ -1,8 +1,4 @@
-import os
-os.makedirs('.github/workflows', exist_ok=True)
 
-with open('.github/workflows/main.yml', 'w') as f:
-    f.write('''name: Automated Model Training
 on:
   push:
      branches: ["main"]
