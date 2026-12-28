@@ -3,7 +3,8 @@ import numpy as np
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 app = FastAPI(title="Iris Prediction API")
-# Load trained model with open("iris_model.pkl", "rb") as file:
+# Load trained model
+with open("iris_model.pkl", "rb") as file:
 model = pickle.load(file)
 # Input validation
 class IrisInput(BaseModel):
